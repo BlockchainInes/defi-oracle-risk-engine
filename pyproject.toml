@@ -25,6 +25,7 @@ dev = [
     "ruff>=0.9,<1",
     "mypy>=1.15,<2",
     "pandas-stubs>=2.2,<3",
+    "scipy-stubs==1.18.1.1",
 ]
 
 [project.scripts]
@@ -39,11 +40,7 @@ where = ["src"]
 [tool.pytest.ini_options]
 minversion = "8.3"
 testpaths = ["tests"]
-addopts = [
-    "-ra",
-    "--strict-config",
-    "--strict-markers",
-]
+addopts = ["-ra", "--strict-config", "--strict-markers"]
 markers = [
     "analytical: analytical reference verification",
     "integration: integrated simulation verification",
@@ -67,16 +64,7 @@ line-length = 100
 src = ["src", "dashboard", "tests"]
 
 [tool.ruff.lint]
-select = [
-    "E",
-    "F",
-    "I",
-    "UP",
-    "B",
-    "SIM",
-    "C4",
-    "RUF",
-]
+select = ["E", "F", "I", "UP", "B", "SIM", "C4", "RUF"]
 
 [tool.ruff.format]
 quote-style = "double"

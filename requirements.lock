@@ -25,6 +25,8 @@ mypy==1.20.2
 mypy_extensions==1.2.0
 narwhals==2.31.0
 numpy==2.5.5
+numpy-typing-compat==20260602.2.5
+optype==0.19.0
 packaging==26.4
 pandas==2.3.3
 pandas-stubs==2.3.3.260113
@@ -47,6 +49,7 @@ requests==2.34.2
 rpds-py==2026.9.1
 ruff==0.17.8
 scipy==1.18.1
+scipy-stubs==1.18.1.1
 setuptools==84.2.1
 sortedcontainers==2.4.0
 starlette==1.11.2
