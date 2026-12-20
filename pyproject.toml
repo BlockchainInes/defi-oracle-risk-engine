@@ -1,0 +1,92 @@
+[build-system]
+requires = ["setuptools>=75", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "defi-oracle-risk-engine"
+version = "1.0.0"
+description = "Quantitative oracle risk, liquidation exposure, and tail-loss analysis for collateralized DeFi lending."
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "numpy>=2.2,<3",
+    "scipy>=1.15,<2",
+    "pandas>=2.2,<3",
+    "streamlit>=1.42,<2",
+    "plotly>=6,<7",
+    "matplotlib>=3.10,<4",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3,<10",
+    "pytest-cov>=6,<8",
+    "hypothesis>=6.125,<7",
+    "ruff>=0.9,<1",
+    "mypy>=1.15,<2",
+    "pandas-stubs>=2.2,<3",
+]
+
+[project.scripts]
+defi-oracle-risk = "risk_engine.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+minversion = "8.3"
+testpaths = ["tests"]
+addopts = [
+    "-ra",
+    "--strict-config",
+    "--strict-markers",
+]
+markers = [
+    "analytical: analytical reference verification",
+    "integration: integrated simulation verification",
+    "property: property-based invariant verification",
+    "ui: dashboard verification",
+]
+
+[tool.coverage.run]
+branch = true
+source = ["risk_engine"]
+
+[tool.coverage.report]
+precision = 2
+show_missing = true
+skip_covered = false
+fail_under = 95
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+src = ["src", "dashboard", "tests"]
+
+[tool.ruff.lint]
+select = [
+    "E",
+    "F",
+    "I",
+    "UP",
+    "B",
+    "SIM",
+    "C4",
+    "RUF",
+]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+line-ending = "lf"
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+warn_unused_configs = true
+warn_unreachable = true
+show_error_codes = true
+files = ["src/risk_engine"]

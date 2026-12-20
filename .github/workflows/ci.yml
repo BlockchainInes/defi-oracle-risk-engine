@@ -1,0 +1,56 @@
+name: Continuous Integration
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verification:
+    name: Python 3.12 / ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+
+    strategy:
+      fail-fast: false
+      matrix:
+        os:
+          - windows-latest
+          - ubuntu-24.04
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Configure Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements.lock
+
+      - name: Install dependencies
+        run: python -m pip install -r requirements.lock
+
+      - name: Install package
+        run: python -m pip install --no-deps --no-build-isolation -e .
+
+      - name: Verify dependencies
+        run: python -m pip check
+
+      - name: Verify numerical runtime
+        run: python -c "import numpy, scipy, pandas, streamlit, plotly, matplotlib; print('Runtime verification passed')"
+
+      - name: Verify domain models
+        run: python -c "import risk_engine.models; print('Domain model verification passed')"
+
+      - name: Lint
+        run: python -m ruff check .
+
+      - name: Formatting
+        run: python -m ruff format --check .
+
+      - name: Static type verification
+        run: python -m mypy src/risk_engine
