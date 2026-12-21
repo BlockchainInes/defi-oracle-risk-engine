@@ -1,0 +1,113 @@
+{
+  "data": {
+    "configuration": {
+      "execution": {
+        "execution_cost": 15.0,
+        "execution_discount": 0.01
+      },
+      "market": {
+        "annual_drift": 0.0,
+        "annual_volatility": 0.8,
+        "initial_price": 3000.0,
+        "jump_intensity": 12.0,
+        "jump_mean": -0.1,
+        "jump_volatility": 0.15,
+        "model": "jump_diffusion"
+      },
+      "oracle": {
+        "deviation_threshold": 0.005,
+        "heartbeat_seconds": 3600,
+        "publication_delay_seconds": 60
+      },
+      "position": {
+        "close_factor": 0.5,
+        "collateral_quantity": 10.0,
+        "liquidation_bonus": 0.05,
+        "liquidation_threshold": 0.8,
+        "outstanding_debt": 21000.0
+      },
+      "risk": {
+        "confidence_level": 0.95,
+        "var_levels": [
+          0.95,
+          0.99
+        ]
+      },
+      "simulation": {
+        "horizon_seconds": 604800,
+        "path_count": 100,
+        "seed": 42,
+        "time_step_seconds": 60
+      }
+    },
+    "risk_summary": {
+      "bad_debt_probability": {
+        "confidence_level": 0.95,
+        "estimate": 0.01,
+        "lower": 0.0017674320641406435,
+        "sample_size": 100,
+        "upper": 0.054486196178705294
+      },
+      "executed_liquidation_probability": {
+        "confidence_level": 0.95,
+        "estimate": 0.17,
+        "lower": 0.1089356611405993,
+        "sample_size": 100,
+        "upper": 0.2554800476760112
+      },
+      "expected_bad_debt": {
+        "confidence_level": 0.95,
+        "estimate": 14.436147767398205,
+        "lower": 0.0,
+        "sample_size": 100,
+        "upper": 42.730477466996994
+      },
+      "expected_collateral_seized": 0.8239824094375923,
+      "expected_liquidator_profit": 73.66822018635786,
+      "expected_protocol_loss": {
+        "confidence_level": 0.95,
+        "estimate": 14.436147767398205,
+        "lower": 0.0,
+        "sample_size": 100,
+        "upper": 42.730477466996994
+      },
+      "expected_realized_unrecoverable_debt": 14.436147767398205,
+      "expected_repayment": 1980.5638522326017,
+      "liquidation_eligibility_probability": {
+        "confidence_level": 0.95,
+        "estimate": 0.17,
+        "lower": 0.1089356611405993,
+        "sample_size": 100,
+        "upper": 0.2554800476760112
+      },
+      "maximum_protocol_loss": 1443.6147767398206,
+      "mean_liquidation_count": 0.22,
+      "mean_maximum_oracle_staleness_seconds": 3600.0,
+      "mean_oracle_publication_count": 405.83,
+      "path_count": 100,
+      "tail_risk": [
+        {
+          "confidence_level": 0.95,
+          "expected_shortfall": 288.7229553479639,
+          "value_at_risk": 0.0
+        },
+        {
+          "confidence_level": 0.99,
+          "expected_shortfall": 1443.6147767398193,
+          "value_at_risk": 0.0
+        }
+      ]
+    }
+  },
+  "report_type": "simulation",
+  "reproducibility": {
+    "architecture": "AMD64",
+    "engine_version": "1.0.0",
+    "numpy_version": "2.5.5",
+    "pandas_version": "2.3.3",
+    "platform": "Windows",
+    "python_version": "3.12.7",
+    "scipy_version": "1.18.1"
+  },
+  "schema_version": "1.0.0"
+}

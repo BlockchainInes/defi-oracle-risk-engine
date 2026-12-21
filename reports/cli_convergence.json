@@ -1,0 +1,129 @@
+{
+  "data": {
+    "path_count_convergence": [
+      {
+        "analytical_probability": 0.24362148043093806,
+        "bridge_absolute_error": 0.014378519569061943,
+        "bridge_probability": 0.258,
+        "bridge_standard_error": 0.013836039895866157,
+        "discrete_absolute_error": 0.005621480430938075,
+        "discrete_probability": 0.238,
+        "discrete_standard_error": 0.01346684818359515,
+        "path_count": 1000,
+        "time_step_seconds": 3600
+      },
+      {
+        "analytical_probability": 0.24362148043093806,
+        "bridge_absolute_error": 0.006578519569061914,
+        "bridge_probability": 0.2502,
+        "bridge_standard_error": 0.006125356479422238,
+        "discrete_absolute_error": 0.010421480430938074,
+        "discrete_probability": 0.2332,
+        "discrete_standard_error": 0.005980263539343396,
+        "path_count": 5000,
+        "time_step_seconds": 3600
+      },
+      {
+        "analytical_probability": 0.24362148043093806,
+        "bridge_absolute_error": 0.00122148043093806,
+        "bridge_probability": 0.2424,
+        "bridge_standard_error": 0.004285349927368826,
+        "discrete_absolute_error": 0.019221480430938076,
+        "discrete_probability": 0.2244,
+        "discrete_standard_error": 0.00417186576965271,
+        "path_count": 10000,
+        "time_step_seconds": 3600
+      },
+      {
+        "analytical_probability": 0.24362148043093806,
+        "bridge_absolute_error": 0.0023814804309380544,
+        "bridge_probability": 0.24124,
+        "bridge_standard_error": 0.001913338769794832,
+        "discrete_absolute_error": 0.018441480430938073,
+        "discrete_probability": 0.22518,
+        "discrete_standard_error": 0.0018680148157870697,
+        "path_count": 50000,
+        "time_step_seconds": 3600
+      },
+      {
+        "analytical_probability": 0.24362148043093806,
+        "bridge_absolute_error": 0.0010585195690619442,
+        "bridge_probability": 0.24468,
+        "bridge_standard_error": 0.0013594546612520771,
+        "discrete_absolute_error": 0.015591480430938054,
+        "discrete_probability": 0.22803,
+        "discrete_standard_error": 0.0013267717177419785,
+        "path_count": 100000,
+        "time_step_seconds": 3600
+      }
+    ],
+    "time_step_convergence": [
+      {
+        "analytical_probability": 0.24362148043093806,
+        "bridge_absolute_error": 0.00036148043093806037,
+        "bridge_probability": 0.24326,
+        "bridge_standard_error": 0.0019187734227886315,
+        "discrete_absolute_error": 0.03986148043093807,
+        "discrete_probability": 0.20376,
+        "discrete_standard_error": 0.0018013431788529359,
+        "path_count": 50000,
+        "time_step_seconds": 21600
+      },
+      {
+        "analytical_probability": 0.24362148043093806,
+        "bridge_absolute_error": 0.0022014804309380687,
+        "bridge_probability": 0.24142,
+        "bridge_standard_error": 0.0019138254026948227,
+        "discrete_absolute_error": 0.031041480430938073,
+        "discrete_probability": 0.21258,
+        "discrete_standard_error": 0.0018296980275444362,
+        "path_count": 50000,
+        "time_step_seconds": 10800
+      },
+      {
+        "analytical_probability": 0.24362148043093806,
+        "bridge_absolute_error": 0.0023814804309380544,
+        "bridge_probability": 0.24124,
+        "bridge_standard_error": 0.001913338769794832,
+        "discrete_absolute_error": 0.018441480430938073,
+        "discrete_probability": 0.22518,
+        "discrete_standard_error": 0.0018680148157870697,
+        "path_count": 50000,
+        "time_step_seconds": 3600
+      },
+      {
+        "analytical_probability": 0.24362148043093806,
+        "bridge_absolute_error": 0.001901480430938074,
+        "bridge_probability": 0.24172,
+        "bridge_standard_error": 0.001914635430571575,
+        "discrete_absolute_error": 0.013761480430938056,
+        "discrete_probability": 0.22986,
+        "discrete_standard_error": 0.0018816183481248263,
+        "path_count": 50000,
+        "time_step_seconds": 1800
+      },
+      {
+        "analytical_probability": 0.24362148043093806,
+        "bridge_absolute_error": 0.0026014804309380524,
+        "bridge_probability": 0.24102,
+        "bridge_standard_error": 0.001912743368044966,
+        "discrete_absolute_error": 0.010961480430938059,
+        "discrete_probability": 0.23266,
+        "discrete_standard_error": 0.0018895995575782718,
+        "path_count": 50000,
+        "time_step_seconds": 900
+      }
+    ]
+  },
+  "report_type": "convergence_analysis",
+  "reproducibility": {
+    "architecture": "AMD64",
+    "engine_version": "1.0.0",
+    "numpy_version": "2.5.5",
+    "pandas_version": "2.3.3",
+    "platform": "Windows",
+    "python_version": "3.12.7",
+    "scipy_version": "1.18.1"
+  },
+  "schema_version": "1.0.0"
+}

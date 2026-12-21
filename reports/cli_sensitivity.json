@@ -1,0 +1,122 @@
+{
+  "data": {
+    "policies": [
+      {
+        "bad_debt_probability": 0.01,
+        "executed_liquidation_probability": 0.17,
+        "expected_bad_debt": 14.436147767398205,
+        "expected_protocol_loss": 14.436147767398205,
+        "liquidation_eligibility_probability": 0.17,
+        "mean_maximum_oracle_staleness_seconds": 3600.0,
+        "mean_oracle_publication_count": 405.83,
+        "oracle_config": {
+          "deviation_threshold": 0.005,
+          "heartbeat_seconds": 3600,
+          "publication_delay_seconds": 60
+        },
+        "tail_risk": [
+          {
+            "confidence_level": 0.95,
+            "expected_shortfall": 288.7229553479639,
+            "value_at_risk": 0.0
+          },
+          {
+            "confidence_level": 0.99,
+            "expected_shortfall": 1443.6147767398193,
+            "value_at_risk": 0.0
+          }
+        ]
+      },
+      {
+        "bad_debt_probability": 0.01,
+        "executed_liquidation_probability": 0.17,
+        "expected_bad_debt": 14.436147767398205,
+        "expected_protocol_loss": 14.436147767398205,
+        "liquidation_eligibility_probability": 0.17,
+        "mean_maximum_oracle_staleness_seconds": 840.0,
+        "mean_oracle_publication_count": 1349.61,
+        "oracle_config": {
+          "deviation_threshold": 0.0025,
+          "heartbeat_seconds": 900,
+          "publication_delay_seconds": 0
+        },
+        "tail_risk": [
+          {
+            "confidence_level": 0.95,
+            "expected_shortfall": 288.7229553479639,
+            "value_at_risk": 0.0
+          },
+          {
+            "confidence_level": 0.99,
+            "expected_shortfall": 1443.6147767398193,
+            "value_at_risk": 0.0
+          }
+        ]
+      },
+      {
+        "bad_debt_probability": 0.01,
+        "executed_liquidation_probability": 0.15,
+        "expected_bad_debt": 14.436147767398205,
+        "expected_protocol_loss": 14.436147767398205,
+        "liquidation_eligibility_probability": 0.15,
+        "mean_maximum_oracle_staleness_seconds": 7260.0,
+        "mean_oracle_publication_count": 135.48,
+        "oracle_config": {
+          "deviation_threshold": 0.01,
+          "heartbeat_seconds": 7200,
+          "publication_delay_seconds": 120
+        },
+        "tail_risk": [
+          {
+            "confidence_level": 0.95,
+            "expected_shortfall": 288.7229553479639,
+            "value_at_risk": 0.0
+          },
+          {
+            "confidence_level": 0.99,
+            "expected_shortfall": 1443.6147767398193,
+            "value_at_risk": 0.0
+          }
+        ]
+      },
+      {
+        "bad_debt_probability": 0.01,
+        "executed_liquidation_probability": 0.15,
+        "expected_bad_debt": 14.436147767398205,
+        "expected_protocol_loss": 14.436147767398205,
+        "liquidation_eligibility_probability": 0.15,
+        "mean_maximum_oracle_staleness_seconds": 3840.0,
+        "mean_oracle_publication_count": 400.45,
+        "oracle_config": {
+          "deviation_threshold": 0.005,
+          "heartbeat_seconds": 3600,
+          "publication_delay_seconds": 300
+        },
+        "tail_risk": [
+          {
+            "confidence_level": 0.95,
+            "expected_shortfall": 288.7229553479639,
+            "value_at_risk": 0.0
+          },
+          {
+            "confidence_level": 0.99,
+            "expected_shortfall": 1443.6147767398193,
+            "value_at_risk": 0.0
+          }
+        ]
+      }
+    ],
+    "policy_count": 4
+  },
+  "report_type": "oracle_sensitivity",
+  "reproducibility": {
+    "architecture": "AMD64",
+    "engine_version": "1.0.0",
+    "numpy_version": "2.5.5",
+    "pandas_version": "2.3.3",
+    "platform": "Windows",
+    "python_version": "3.12.7",
+    "scipy_version": "1.18.1"
+  },
+  "schema_version": "1.0.0"
+}

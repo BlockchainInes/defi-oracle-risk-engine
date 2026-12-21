@@ -1,0 +1,49 @@
+{
+  "data": {
+    "comparison": {
+      "alternative": {
+        "deviation_threshold": 0.01,
+        "heartbeat_seconds": 7200,
+        "publication_delay_seconds": 120
+      },
+      "baseline": {
+        "deviation_threshold": 0.005,
+        "heartbeat_seconds": 3600,
+        "publication_delay_seconds": 60
+      },
+      "expected_bad_debt_difference": {
+        "confidence_level": 0.95,
+        "estimate": 0.0,
+        "lower": 0.0,
+        "sample_size": 100,
+        "upper": 0.0
+      },
+      "expected_loss_difference": {
+        "confidence_level": 0.95,
+        "estimate": 0.0,
+        "lower": 0.0,
+        "sample_size": 100,
+        "upper": 0.0
+      },
+      "liquidation_probability_difference": {
+        "confidence_level": 0.95,
+        "estimate": -0.02,
+        "lower": -0.04757773089412426,
+        "sample_size": 100,
+        "upper": 0.007577730894124255
+      }
+    },
+    "difference_convention": "alternative_minus_baseline"
+  },
+  "report_type": "paired_oracle_comparison",
+  "reproducibility": {
+    "architecture": "AMD64",
+    "engine_version": "1.0.0",
+    "numpy_version": "2.5.5",
+    "pandas_version": "2.3.3",
+    "platform": "Windows",
+    "python_version": "3.12.7",
+    "scipy_version": "1.18.1"
+  },
+  "schema_version": "1.0.0"
+}

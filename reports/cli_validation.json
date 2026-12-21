@@ -1,0 +1,39 @@
+{
+  "data": {
+    "benchmark": {
+      "analytical_probability": 0.24362148043093806,
+      "annual_drift": 0.0,
+      "annual_volatility": 0.8,
+      "barrier_price": 2625.0,
+      "bridge_absolute_error": 0.0010585195690619442,
+      "bridge_probability": {
+        "confidence_level": 0.95,
+        "estimate": 0.24468,
+        "lower": 0.2420253585866089,
+        "sample_size": 100000,
+        "upper": 0.24735425668520056
+      },
+      "discrete_absolute_error": 0.015591480430938054,
+      "discrete_probability": {
+        "confidence_level": 0.95,
+        "estimate": 0.22803,
+        "lower": 0.22544005139125783,
+        "sample_size": 100000,
+        "upper": 0.23064084303720062
+      },
+      "horizon_years": 0.019178082191780823,
+      "initial_price": 3000.0
+    }
+  },
+  "report_type": "analytical_validation",
+  "reproducibility": {
+    "architecture": "AMD64",
+    "engine_version": "1.0.0",
+    "numpy_version": "2.5.5",
+    "pandas_version": "2.3.3",
+    "platform": "Windows",
+    "python_version": "3.12.7",
+    "scipy_version": "1.18.1"
+  },
+  "schema_version": "1.0.0"
+}
