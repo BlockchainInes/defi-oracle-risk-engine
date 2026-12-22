@@ -1,0 +1,249 @@
+:root {
+    --risk-background: #0b1120;
+    --risk-surface: #151f32;
+    --risk-surface-elevated: #1c2940;
+    --risk-border: #293950;
+    --risk-primary: #2dd4bf;
+    --risk-secondary: #7dd3fc;
+    --risk-text: #e2e8f0;
+    --risk-muted: #94a3b8;
+    --risk-warning: #fbbf24;
+    --risk-danger: #f87171;
+    --risk-success: #34d399;
+}
+
+.stApp {
+    background-color: var(--risk-background);
+    color: var(--risk-text);
+}
+
+[data-testid="stHeader"] {
+    background-color: var(--risk-background);
+}
+
+[data-testid="stMainBlockContainer"] {
+    max-width: 1680px;
+    padding-top: 2rem;
+    padding-bottom: 3rem;
+}
+
+[data-testid="stSidebar"] {
+    background-color: var(--risk-surface);
+    border-right: 1px solid var(--risk-border);
+}
+
+[data-testid="stSidebar"] h1,
+[data-testid="stSidebar"] h2,
+[data-testid="stSidebar"] h3 {
+    color: var(--risk-text);
+}
+
+h1 {
+    font-size: 2.1rem;
+    font-weight: 700;
+    letter-spacing: -0.035em;
+}
+
+h2 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+}
+
+h3 {
+    font-size: 1.15rem;
+    font-weight: 600;
+}
+
+[data-testid="stMetric"] {
+    background-color: var(--risk-surface);
+    border: 1px solid var(--risk-border);
+    border-radius: 8px;
+    padding: 1.1rem 1.25rem;
+    min-height: 120px;
+}
+
+[data-testid="stMetricLabel"] {
+    color: var(--risk-muted);
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+[data-testid="stMetricValue"] {
+    color: var(--risk-text);
+    font-size: 1.8rem;
+    font-weight: 650;
+    font-variant-numeric: tabular-nums;
+}
+
+[data-testid="stMetricDelta"] {
+    font-size: 0.8rem;
+    font-variant-numeric: tabular-nums;
+}
+
+[data-testid="stPlotlyChart"] {
+    background-color: var(--risk-surface);
+    border: 1px solid var(--risk-border);
+    border-radius: 8px;
+    padding: 0.5rem;
+}
+
+[data-testid="stDataFrame"] {
+    border: 1px solid var(--risk-border);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+[data-testid="stExpander"] {
+    background-color: var(--risk-surface);
+    border-radius: 8px;
+}
+
+[data-testid="stCaptionContainer"] {
+    color: var(--risk-muted);
+}
+
+.stButton > button,
+.stDownloadButton > button {
+    border-radius: 6px;
+    font-weight: 600;
+    transition: border-color 150ms ease,
+        background-color 150ms ease;
+}
+
+.stButton > button:hover,
+.stDownloadButton > button:hover {
+    border-color: var(--risk-primary);
+    color: var(--risk-primary);
+}
+
+.stButton > button:focus-visible,
+.stDownloadButton > button:focus-visible {
+    outline: 2px solid var(--risk-primary);
+    outline-offset: 2px;
+}
+
+.stTabs [data-baseweb="tab-list"] {
+    gap: 1.25rem;
+    border-bottom: 1px solid var(--risk-border);
+}
+
+.stTabs [data-baseweb="tab"] {
+    font-weight: 500;
+}
+
+.stTabs [aria-selected="true"] {
+    color: var(--risk-primary);
+}
+
+hr {
+    border-color: var(--risk-border);
+}
+
+.risk-header {
+    padding: 0.5rem 0 1.5rem;
+    border-bottom: 1px solid var(--risk-border);
+    margin-bottom: 1.5rem;
+}
+
+.risk-eyebrow {
+    color: var(--risk-primary);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+}
+
+.risk-title {
+    color: var(--risk-text);
+    font-size: 2.1rem;
+    font-weight: 700;
+    letter-spacing: -0.035em;
+    margin: 0.4rem 0;
+}
+
+.risk-subtitle {
+    color: var(--risk-muted);
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+
+.risk-section-title {
+    color: var(--risk-text);
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-top: 1.5rem;
+    margin-bottom: 0.75rem;
+}
+
+.risk-panel {
+    background-color: var(--risk-surface);
+    border: 1px solid var(--risk-border);
+    border-radius: 8px;
+    padding: 1.25rem;
+}
+
+.risk-status {
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid var(--risk-border);
+    border-radius: 4px;
+    padding: 0.3rem 0.65rem;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+}
+
+.risk-status-neutral {
+    color: var(--risk-secondary);
+    background-color: rgba(125, 211, 252, 0.08);
+}
+
+.risk-status-success {
+    color: var(--risk-success);
+    background-color: rgba(52, 211, 153, 0.08);
+}
+
+.risk-status-warning {
+    color: var(--risk-warning);
+    background-color: rgba(251, 191, 36, 0.08);
+}
+
+.risk-status-danger {
+    color: var(--risk-danger);
+    background-color: rgba(248, 113, 113, 0.08);
+}
+
+.risk-footer {
+    color: var(--risk-muted);
+    border-top: 1px solid var(--risk-border);
+    margin-top: 2rem;
+    padding-top: 1rem;
+    font-size: 0.75rem;
+    letter-spacing: 0.02em;
+}
+
+@media (max-width: 768px) {
+    [data-testid="stMainBlockContainer"] {
+        padding-top: 1.25rem;
+    }
+
+    .risk-title {
+        font-size: 1.65rem;
+    }
+
+    [data-testid="stMetricValue"] {
+        font-size: 1.45rem;
+    }
+
+    [data-testid="stMetric"] {
+        min-height: 100px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .stButton > button,
+    .stDownloadButton > button {
+        transition: none;
+    }
+}
