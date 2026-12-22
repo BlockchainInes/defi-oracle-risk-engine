@@ -6,7 +6,7 @@
     --risk-primary: #2dd4bf;
     --risk-secondary: #7dd3fc;
     --risk-text: #e2e8f0;
-    --risk-muted: #94a3b8;
+    --risk-muted: #a8b8ce;
     --risk-warning: #fbbf24;
     --risk-danger: #f87171;
     --risk-success: #34d399;
@@ -23,7 +23,7 @@
 
 [data-testid="stMainBlockContainer"] {
     max-width: 1680px;
-    padding-top: 2rem;
+    padding-top: 5rem;
     padding-bottom: 3rem;
 }
 
@@ -60,25 +60,78 @@ h3 {
     border: 1px solid var(--risk-border);
     border-radius: 8px;
     padding: 1.1rem 1.25rem;
-    min-height: 120px;
+    min-height: 140px;
+    height: 100%;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+    overflow: hidden;
 }
 
 [data-testid="stMetricLabel"] {
     color: var(--risk-muted);
     font-size: 0.85rem;
     font-weight: 500;
+    white-space: normal;
+    overflow: visible;
+    min-width: 0;
+}
+
+[data-testid="stMetricLabel"] p {
+    color: var(--risk-muted);
+    white-space: normal;
+    overflow-wrap: anywhere;
+    line-height: 1.45;
 }
 
 [data-testid="stMetricValue"] {
     color: var(--risk-text);
-    font-size: 1.8rem;
+    font-size: 1.65rem;
     font-weight: 650;
     font-variant-numeric: tabular-nums;
+    line-height: 1.3;
+    display: block !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    height: auto !important;
+    white-space: normal !important;
+    overflow: visible !important;
+    text-overflow: clip !important;
+    overflow-wrap: anywhere !important;
+    word-break: normal !important;
+}
+
+[data-testid="stMetricValue"] * {
+    min-width: 0 !important;
+    max-width: 100% !important;
+    height: auto !important;
+    white-space: normal !important;
+    overflow: visible !important;
+    text-overflow: clip !important;
+    overflow-wrap: anywhere !important;
+    word-break: normal !important;
+    line-height: 1.3 !important;
+}
+
+[data-testid="stMetricValue"] > div,
+[data-testid="stMetricValue"] [data-testid="stMarkdownContainer"] {
+    display: block !important;
+    width: 100% !important;
+}
+
+[data-testid="stMetricValue"] p {
+    margin: 0;
+    white-space: normal !important;
+    overflow-wrap: anywhere !important;
 }
 
 [data-testid="stMetricDelta"] {
     font-size: 0.8rem;
     font-variant-numeric: tabular-nums;
+    white-space: normal;
+    overflow-wrap: anywhere;
 }
 
 [data-testid="stPlotlyChart"] {
@@ -99,8 +152,12 @@ h3 {
     border-radius: 8px;
 }
 
-[data-testid="stCaptionContainer"] {
-    color: var(--risk-muted);
+[data-testid="stCaptionContainer"],
+[data-testid="stCaptionContainer"] p,
+[data-testid="stCaptionContainer"] span {
+    color: var(--risk-muted) !important;
+    opacity: 1;
+    line-height: 1.5;
 }
 
 .stButton > button,
@@ -115,6 +172,18 @@ h3 {
 .stDownloadButton > button:hover {
     border-color: var(--risk-primary);
     color: var(--risk-primary);
+}
+
+.stButton > button[kind="primary"] {
+    background-color: var(--risk-primary);
+    border-color: var(--risk-primary);
+    color: var(--risk-background);
+}
+
+.stButton > button[kind="primary"]:hover {
+    background-color: #5eead4;
+    border-color: #5eead4;
+    color: var(--risk-background);
 }
 
 .stButton > button:focus-visible,
@@ -152,6 +221,7 @@ hr {
     font-weight: 700;
     letter-spacing: 0.16em;
     text-transform: uppercase;
+    line-height: 1.5;
 }
 
 .risk-title {
@@ -160,6 +230,8 @@ hr {
     font-weight: 700;
     letter-spacing: -0.035em;
     margin: 0.4rem 0;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
 }
 
 .risk-subtitle {
@@ -174,6 +246,7 @@ hr {
     font-weight: 600;
     margin-top: 1.5rem;
     margin-bottom: 0.75rem;
+    line-height: 1.4;
 }
 
 .risk-panel {
@@ -221,11 +294,23 @@ hr {
     padding-top: 1rem;
     font-size: 0.75rem;
     letter-spacing: 0.02em;
+    line-height: 1.5;
+}
+
+@media (max-width: 1200px) {
+    [data-testid="stMetricValue"] {
+        font-size: 1.45rem;
+    }
+
+    [data-testid="stMetric"] {
+        padding: 1rem;
+    }
 }
 
 @media (max-width: 768px) {
     [data-testid="stMainBlockContainer"] {
-        padding-top: 1.25rem;
+        padding-top: 4.5rem;
+        padding-bottom: 2rem;
     }
 
     .risk-title {
@@ -233,11 +318,11 @@ hr {
     }
 
     [data-testid="stMetricValue"] {
-        font-size: 1.45rem;
+        font-size: 1.35rem;
     }
 
     [data-testid="stMetric"] {
-        min-height: 100px;
+        min-height: 120px;
     }
 }
 
