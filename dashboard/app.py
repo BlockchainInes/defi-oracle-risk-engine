@@ -344,9 +344,7 @@ def _render_simulation_configuration(
         if horizon % time_step == 0:
             intervals = horizon // time_step
 
-            st.caption(
-                f"Time intervals: {intervals:,} | Path steps: {intervals * path_count:,}"
-            )
+            st.caption(f"Time intervals: {intervals:,} | Path steps: {intervals * path_count:,}")
         else:
             st.warning("The horizon must be divisible by the time step.")
 
@@ -651,7 +649,7 @@ def _render_workspace(
 def main() -> None:
     st.set_page_config(
         page_title="DeFi Oracle Risk Engine",
-        page_icon="\U0001F4CA",
+        page_icon="\U0001f4ca",
         layout="wide",
         initial_sidebar_state="expanded",
     )
