@@ -209,23 +209,15 @@ Structured aggregation of financial risk indicators, statistical estimates, tail
 
 The market price process is defined by:
 
-$$
+```math
 dS_t = \mu S_t\,dt + \sigma S_t\,dW_t
-$$
+```
 
 The exact discrete transition is:
 
-$$
-S_{t+\Delta t}
-=
-S_t
-\exp
-\left[
-\left(\mu-\frac{\sigma^2}{2}\right)\Delta t
-+
-\sigma\sqrt{\Delta t}Z
-\right]
-$$
+```math
+S_{t+\Delta t} = S_t \exp\left[\left(\mu-\frac{\sigma^2}{2}\right)\Delta t+\sigma\sqrt{\Delta t}\,Z\right]
+```
 
 | Parameter | Definition |
 |---|---|
@@ -239,42 +231,21 @@ $$
 
 Discontinuous market movements are represented through a compensated jump-diffusion process:
 
-$$
-S_{t+\Delta t}
-=
-S_t
-\exp
-\left[
-\left(
-\mu-\lambda\kappa-\frac{\sigma^2}{2}
-\right)\Delta t
-+
-\sigma\sqrt{\Delta t}Z
-+
-\sum_{j=1}^{N_{\Delta t}}Y_j
-\right]
-$$
+```math
+S_{t+\Delta t} = S_t \exp\left[\left(\mu-\lambda\kappa-\frac{\sigma^2}{2}\right)\Delta t+\sigma\sqrt{\Delta t}\,Z+\sum_{j=1}^{N_{\Delta t}}Y_j\right]
+```
 
-$$
-N_{\Delta t}
-\sim
-\operatorname{Poisson}(\lambda\Delta t)
-$$
+```math
+N_{\Delta t}\sim\mathrm{Poisson}(\lambda\Delta t)
+```
 
-$$
-Y_j
-\sim
-\mathcal{N}(\mu_J,\sigma_J^2)
-$$
+```math
+Y_j\sim\mathcal{N}(\mu_J,\sigma_J^2)
+```
 
-$$
-\kappa
-=
-\exp
-\left(
-\mu_J+\frac{\sigma_J^2}{2}
-\right)-1
-$$
+```math
+\kappa=\exp\left(\mu_J+\frac{\sigma_J^2}{2}\right)-1
+```
 
 | Parameter | Definition |
 |---|---|
@@ -291,17 +262,15 @@ The oracle subsystem maintains distinct market, published oracle and executable 
 
 An oracle update is triggered by heartbeat expiration or relative price deviation:
 
-$$
-t-t_p \geq H
-$$
+```math
+t-t_p\geq H
+```
 
 or
 
-$$
-\frac{|S_t-P_t^{oracle}|}
-{P_t^{oracle}}
-\geq \varepsilon
-$$
+```math
+\frac{|S_t-P_t^{oracle}|}{P_t^{oracle}}\geq\varepsilon
+```
 
 | Parameter | Definition |
 |---|---|
@@ -312,9 +281,9 @@ $$
 
 The publication schedule is defined by:
 
-$$
+```math
 t_{scheduled}=t_{trigger}+\tau
-$$
+```
 
 Publication occurs at the first eligible simulation timestamp.
 
@@ -322,9 +291,9 @@ The pending publication retains the market price observed at trigger time.
 
 Oracle staleness is measured as:
 
-$$
+```math
 A_t=t-t_p
-$$
+```
 
 The model supports heartbeat-driven, deviation-driven and combined update triggers, including immediate and delayed publication.
 
@@ -332,30 +301,21 @@ The model supports heartbeat-driven, deviation-driven and combined update trigge
 
 For path $i$, the maximum oracle staleness is defined as:
 
-$$
-A_i^{max}
-=
-\max_{t\in\mathcal{T}}
-A_{i,t}
-$$
+```math
+A_i^{max}=\max_{t\in\mathcal{T}}A_{i,t}
+```
 
 The corresponding Monte Carlo estimator is:
 
-$$
-\widehat{\mathbb{E}}[A^{max}]
-=
-\frac{1}{N}
-\sum_{i=1}^{N}A_i^{max}
-$$
+```math
+\widehat{\mathbb{E}}[A^{max}]=\frac{1}{N}\sum_{i=1}^{N}A_i^{max}
+```
 
 Mean publication activity is defined as:
 
-$$
-\widehat{\mathbb{E}}[U]
-=
-\frac{1}{N}
-\sum_{i=1}^{N}U_i
-$$
+```math
+\widehat{\mathbb{E}}[U]=\frac{1}{N}\sum_{i=1}^{N}U_i
+```
 
 where $U_i$ denotes the recorded oracle publication count for path $i$.
 
@@ -367,17 +327,15 @@ These operational metrics complement the financial loss estimators within the or
 
 For positive outstanding debt:
 
-$$
-HF_t
-=
-\frac{q_t P_t^{oracle}\theta}{D_t}
-$$
+```math
+HF_t=\frac{q_tP_t^{oracle}\theta}{D_t}
+```
 
 Liquidation eligibility is defined by:
 
-$$
-HF_t < 1
-$$
+```math
+HF_t<1
+```
 
 | Parameter | Definition |
 |---|---|
@@ -390,44 +348,35 @@ $$
 
 For a fixed positive collateral quantity and outstanding debt:
 
-$$
+```math
 B=\frac{D}{q\theta}
-$$
+```
 
 ### Execution Price
 
-$$
+```math
 P_t^{exec}=S_t(1-s)
-$$
+```
 
 where $s$ represents the configured execution discount.
 
 ### Liquidation Repayment
 
-$$
-R_t=
-\min
-\left(
-D_t,
-cD_t,
-\frac{q_tP_t^{oracle}}{1+b}
-\right)
-$$
+```math
+R_t=\min\left(D_t,cD_t,\frac{q_tP_t^{oracle}}{1+b}\right)
+```
 
 ### Collateral Seizure
 
-$$
-Q_t=
-\frac{R_t(1+b)}
-{P_t^{oracle}}
-$$
+```math
+Q_t=\frac{R_t(1+b)}{P_t^{oracle}}
+```
 
 ### Liquidator Profitability
 
-$$
-\Pi_t=
-Q_tP_t^{exec}-R_t-C
-$$
+```math
+\Pi_t=Q_tP_t^{exec}-R_t-C
+```
 
 Execution requires liquidation eligibility, positive repayment capacity and positive net liquidator profit.
 
@@ -441,24 +390,19 @@ Execution requires liquidation eligibility, positive repayment capacity and posi
 
 Following an executed liquidation:
 
-$$
+```math
 D_{t+1}=D_t-R_t
-$$
+```
 
-$$
+```math
 q_{t+1}=q_t-Q_t
-$$
+```
 
 ### Terminal Bad Debt
 
-$$
-L_T=
-\max
-\left(
-D_T-q_TP_T^{exec},
-0
-\right)
-$$
+```math
+L_T=\max\left(D_T-q_TP_T^{exec},0\right)
+```
 
 Terminal protocol loss is defined as terminal economic bad debt under the implemented accounting convention.
 
@@ -468,43 +412,27 @@ Realized unrecoverable debt, liquidation repayments, collateral seizure and liqu
 
 ### Expected Protocol Loss
 
-$$
-\widehat{\mathbb{E}}[L]
-=
-\frac{1}{N}
-\sum_{i=1}^{N}L_i
-$$
+```math
+\widehat{\mathbb{E}}[L]=\frac{1}{N}\sum_{i=1}^{N}L_i
+```
 
 ### Bad Debt Probability
 
-$$
-\widehat{p}_{BD}
-=
-\frac{1}{N}
-\sum_{i=1}^{N}
-\mathbf{1}_{\{L_i>0\}}
-$$
+```math
+\widehat{p}_{BD}=\frac{1}{N}\sum_{i=1}^{N}\mathbf{1}_{\{L_i>0\}}
+```
 
 ### Value at Risk
 
-$$
-\operatorname{VaR}_{\alpha}(L)
-=
-\inf
-\left\{
-x:F_L(x)\geq\alpha
-\right\}
-$$
+```math
+\mathrm{VaR}_{\alpha}(L)=\inf\left\{x:F_L(x)\geq\alpha\right\}
+```
 
 ### Expected Shortfall
 
-$$
-\operatorname{ES}_{\alpha}(L)
-=
-\frac{1}{1-\alpha}
-\int_{\alpha}^{1}
-\operatorname{VaR}_u(L)\,du
-$$
+```math
+\mathrm{ES}_{\alpha}(L)=\frac{1}{1-\alpha}\int_{\alpha}^{1}\mathrm{VaR}_u(L)\,du
+```
 
 Expected Shortfall is evaluated using empirical quantile integration with fractional tail weighting.
 
@@ -523,16 +451,13 @@ Oracle policy comparisons preserve the underlying market realizations across alt
 
 For baseline policy $A$ and alternative policy $B$:
 
-$$
+```math
 \Delta L_i=L_i^{(B)}-L_i^{(A)}
-$$
+```
 
-$$
-\widehat{\Delta L}
-=
-\frac{1}{N}
-\sum_{i=1}^{N}\Delta L_i
-$$
+```math
+\widehat{\Delta L}=\frac{1}{N}\sum_{i=1}^{N}\Delta L_i
+```
 
 The paired estimator quantifies policy-dependent differences in expected losses, bad debt and executed liquidation probabilities.
 
@@ -542,30 +467,20 @@ The paired estimator quantifies policy-dependent differences in expected losses,
 
 For an initial price above a fixed lower barrier, positive volatility and a positive observation horizon:
 
-$$
+```math
 x=\ln\left(\frac{S_0}{B}\right)
-$$
+```
 
-$$
+```math
 m=\mu-\frac{\sigma^2}{2}
-$$
+```
 
-$$
+```math
 \begin{aligned}
-p_B(T)
-={}&
-\Phi\left(
-\frac{-x-mT}{\sigma\sqrt{T}}
-\right)\\
-&+
-\exp\left(
--\frac{2mx}{\sigma^2}
-\right)
-\Phi\left(
-\frac{-x+mT}{\sigma\sqrt{T}}
-\right)
+p_B(T)={}&\Phi\left(\frac{-x-mT}{\sigma\sqrt{T}}\right)\\
+&+\exp\left(-\frac{2mx}{\sigma^2}\right)\Phi\left(\frac{-x+mT}{\sigma\sqrt{T}}\right)
 \end{aligned}
-$$
+```
 
 The analytical implementation includes boundary handling for initial barrier breaches, deterministic trajectories and zero-duration horizons.
 
@@ -573,25 +488,15 @@ The analytical implementation includes boundary handling for initial barrier bre
 
 For adjacent logarithmic market observations above the logarithmic barrier:
 
-$$
-p_i=
-\exp
-\left[
--\frac{
-2(X_i-a)(X_{i+1}-a)
-}{
-\sigma^2\Delta t
-}
-\right]
-$$
+```math
+p_i=\exp\left[-\frac{2(X_i-a)(X_{i+1}-a)}{\sigma^2\Delta t}\right]
+```
 
 where:
 
-$$
-X_i=\ln(S_i),
-\qquad
-a=\ln(B)
-$$
+```math
+X_i=\ln(S_i),\qquad a=\ln(B)
+```
 
 Brownian bridge correction addresses unobserved barrier crossings between discrete GBM observations.
 
