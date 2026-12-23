@@ -21,6 +21,77 @@ An interactive analytics dashboard provides multidimensional oracle sensitivity 
 
 ![Active Scenario Risk Overview](docs/screenshots/dashboard-active-scenario-risk-overview.png)
 
+## Key Quantitative Findings
+
+### Financial Risk Exposure
+
+The reference risk assessment comprises 2,000 Monte Carlo paths under a seven-day simulation horizon with a 90-second oracle publication delay.
+
+| Risk Indicator | Simulation Result |
+|---|---:|
+| Expected protocol loss | $21.60 |
+| Expected bad debt | $21.60 |
+| Bad debt probability | 2.00% |
+| Executed liquidation probability | 27.90% |
+| Expected loss — 95% confidence interval | $12.97–$30.22 |
+| Value at Risk — 95% | $0.00 |
+| Expected Shortfall — 95% | $431.92 |
+| Value at Risk — 99% | $853.75 |
+| Expected Shortfall — 99% | $1,758.71 |
+
+### Tail-Risk Concentration
+
+The simulated protocol loss distribution exhibits substantial tail-risk concentration.
+
+- A 95% Value at Risk of zero coexists with a 95% Expected Shortfall of $431.92.
+- At the 99% confidence level, Expected Shortfall reaches $1,758.71, exceeding the corresponding Value at Risk of $853.75.
+- Executed liquidations occur in 27.90% of simulated paths, while terminal bad debt occurs in 2.00%.
+
+These results demonstrate the importance of complementary tail-risk measures and the distinction between liquidation activity and terminal credit losses.
+
+### Analytical Benchmark Performance
+
+The continuous GBM barrier-hitting probability provides an analytical reference for evaluating Monte Carlo estimation accuracy.
+
+| Validation Indicator | Result |
+|---|---:|
+| Monte Carlo paths | 10,000 |
+| Analytical barrier probability | 24.3621% |
+| Discrete Monte Carlo estimate | 23.64% |
+| Brownian bridge estimate | 24.14% |
+| Discrete absolute estimation error | 0.7221 pp |
+| Bridge-corrected absolute estimation error | 0.2221 pp |
+| Relative reduction in absolute estimation error | 69.24% |
+
+Brownian bridge correction reduces the observed absolute estimation error by approximately 69.24% relative to discrete barrier detection in the documented benchmark.
+
+This improvement is specific to the evaluated GBM configuration and does not imply equivalent accuracy gains across all stochastic market models.
+
+### Oracle Infrastructure Risk
+
+The multidimensional sensitivity framework evaluates three complementary dimensions of oracle policy performance:
+
+| Risk Dimension | Assessment Metric |
+|---|---|
+| Financial exposure | Expected terminal protocol loss |
+| Information freshness | Mean maximum oracle staleness |
+| Operational intensity | Mean oracle publication count |
+
+Common random numbers enable controlled comparisons across alternative heartbeat intervals, deviation thresholds and publication delays.
+
+Oracle publication activity, information freshness and financial exposure constitute distinct assessment dimensions. Policy effectiveness must therefore be evaluated jointly rather than through publication frequency or staleness alone.
+
+### Risk Management Implications
+
+- Value at Risk alone may underrepresent exposure to low-probability, high-severity credit losses.
+- Expected Shortfall provides complementary insight into the magnitude of extreme loss outcomes.
+- Liquidation frequency is not equivalent to terminal protocol loss probability.
+- Oracle policy assessment requires joint consideration of financial and operational risk indicators.
+- Analytical benchmarking provides an independent reference for numerical estimation accuracy.
+- Reproducible scenario configurations and paired policy comparisons support controlled quantitative risk assessment.
+
+All reported findings are conditional on the specified synthetic market dynamics, oracle publication policies, position parameters and execution assumptions. They do not constitute empirical estimates of a live lending protocol's financial exposure.
+
 ## Core Capabilities
 
 | Domain | Capabilities |
