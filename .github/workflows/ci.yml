@@ -54,3 +54,6 @@ jobs:
 
       - name: Static type verification
         run: python -m mypy src/risk_engine
+
+      - name: Automated tests and coverage
+        run: python -m pytest --cov=risk_engine --cov-branch --cov-report=term-missing --cov-fail-under=95
